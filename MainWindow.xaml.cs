@@ -150,7 +150,7 @@ public partial class MainWindow : Window
     {
         if (o == null) { value = 0; return false; }
         var s = o.ToString()?.Trim() ?? "";
-        s = s.Replace(',', '.'); // acepta coma o punto
+        s = s.Replace(',', '.'); // acepta coma o punto segun
         return double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out value);
     }
 
@@ -165,7 +165,7 @@ public partial class MainWindow : Window
         var sb = new StringBuilder();
         int r = M.GetLength(0);
         int c = M.GetLength(1);
-        int split = c - 1; // si es aumentada, última col es b
+        int split = c - 1; 
 
         for (int i = 0; i < r; i++)
         {
@@ -179,5 +179,48 @@ public partial class MainWindow : Window
         }
         return sb.ToString();
     }
+    private void AseguraTabla(int n)
+    {
+        if (_tablaAug == null || _tablaAug.Rows.Count != n || _tablaAug.Columns.Count != n + 1)
+        {
+            txtN.Text = n.ToString();
+            _tablaAug = CrearTablaAumentada(n);
+            grid.ItemsSource = _tablaAug.DefaultView;
+        }
+    }
+    private void LlenaFila(int i, params double[] valores)
+    {
+        
+        for (int j = 0; j < valores.Length; j++)
+            _tablaAug.Rows[i][j] = valores[j];
+    }
 
+
+    private void btnSeidel_Click(object sender, RoutedEventArgs e)
+    {
+        var w = new GaussSeidelWindow();
+        { 
+        
+        w.Owner = this;
+        }
+        w.ShowDialog();
+    }
+
+    private void btnEj1_Click(object sender, RoutedEventArgs e)
+    {
+        AseguraTabla(3);
+        LlenaFila(0, 3, 4, 3, 10);
+        LlenaFila(1, 1, 5, -1, 7);
+        LlenaFila(2, 6, 3, 7, 15);
+        Imprimir("Ejemplo 1 cargado we");
+    }
+
+    private void btnEj2_Click(object sender, RoutedEventArgs e)
+    {
+        AseguraTabla(3);
+        LlenaFila(0, 3, 2, -5, 0);
+        LlenaFila(1, 2, -3, 1, 0);
+        LlenaFila(2, 1, 4, -1, 4);
+        Imprimir("Ejemplo 2 cargado we");
+    }
 }

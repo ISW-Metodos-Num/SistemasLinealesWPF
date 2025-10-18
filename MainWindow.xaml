@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:SistemasLinealesWPF"
         mc:Ignorable="d"
-        Title="Sistemas de Ecuaciones - Gauss / Gauss-Jordan" Height="600" Width="919">
+        Title="Sistemas de Ecuaciones - Gauss / Gauss-Jordan" Height="600" Width="1227">
     <Grid Background="Black" Margin="14">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -19,12 +19,18 @@
             <TextBox x:Name="txtN" Width="60" Margin="8,0,14,0" Text="3"/>
             <Button x:Name="btnCrear" Content="Crear matriz aumentada (n x (n+1))" Click="btnCrear_Click"
                     Padding="12 6" Margin="0 0 10 0"/>
+            <Button x:Name="btnEj1" Content="Cargar Ejemplo 1" Click="btnEj1_Click"
+                    Padding="12 6" Margin="0 0 6 0"/>
+            <Button x:Name="btnEj2" Content="Cargar Ejemplo 2" Click="btnEj2_Click"
+                    Padding="12 6" Margin="0 0 16 0"/>
             <Button x:Name="btnGauss" Content="Resolver: Gauss (pivoteo)" Click="btnGauss_Click"
                     Padding="12 6" Margin="0 0 10 0"/>
             <Button x:Name="btnGaussJordan" Content="Resolver: Gauss–Jordan (pivoteo)" Click="btnGaussJordan_Click"
                     Padding="12 6"/>
             <Button x:Name="btnLimpiar" Content="Limpiar salida" Click="btnLimpiar_Click"
                     Padding="12 6"/>
+            <Button x:Name="btnSeidel" Content="Gauss–Seidel (ventana)"
+                    Click="btnSeidel_Click" Padding="12 6" Margin="0 0 10 0"/>
         </StackPanel>
 
         
@@ -35,7 +41,6 @@
                   HeadersVisibility="Column"
                   GridLinesVisibility="All"
                   Background="#151A21"
-                  Foreground="#EAF2FF"
                   AlternatingRowBackground="White"
                   BorderBrush="#2A3442"
                   BorderThickness="1"

@@ -1,0 +1,77 @@
+﻿<Window x:Class="SistemasLinealesWPF.GaussSeidelWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SistemasLinealesWPF"
+        mc:Ignorable="d"
+         Title="Gauss–Seidel — Iteraciones" Height="620" Width="1000"
+        WindowStartupLocation="CenterOwner" Background="#101317">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="0 0 0 10">
+            <TextBlock Text="n:" Foreground="#D1E7FF" VerticalAlignment="Center"/>
+            <TextBox x:Name="txtN" Width="60" Margin="8,0,14,0" Text="3"/>
+
+            <Button x:Name="btnCrear" Content="Crear [A|b]" Click="btnCrear_Click"
+                    Padding="10 6" Margin="0 0 8 0"/>
+            <Button x:Name="btnEjemplo" Content="Cargar ejemplo 3×3" Click="btnEjemplo_Click"
+                    Padding="10 6" Margin="0 0 16 0"/>
+
+            <TextBlock Text="eaMax:" Foreground="#D1E7FF" VerticalAlignment="Center"/>
+            <TextBox x:Name="txtTol" Width="80" Margin="6,0,16,0" Text="0.001"/>
+            <TextBlock Text="iterMax:" Foreground="#D1E7FF" VerticalAlignment="Center"/>
+            <TextBox x:Name="txtIter" Width="60" Margin="6,0,16,0" Text="50"/>
+
+            <Button x:Name="btnResolver" Content="Resolver Gauss–Seidel" Click="btnResolver_Click"
+                    Padding="12 6"/>
+        </StackPanel>
+
+        
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="3*"/>
+            </Grid.ColumnDefinitions>
+
+            <GroupBox Header="Matriz aumentada [A|b]" Foreground="#D1E7FF">
+                <DataGrid x:Name="gridAug"
+                          AutoGenerateColumns="True"
+                          CanUserAddRows="False"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="All"
+                          Background="#151A21"
+                          AlternatingRowBackground="#D1E7FF"
+                          BorderBrush="#2A3442" BorderThickness="1"
+                          RowHeaderWidth="0"/>
+            </GroupBox>
+
+            <GroupBox Grid.Column="1" Header="Cuadro de iteraciones (x y ε)" Foreground="#D1E7FF">
+                <DataGrid x:Name="gridIter"
+                          AutoGenerateColumns="True"
+                          CanUserAddRows="False"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="All"
+                          Background="#151A21"
+                          AlternatingRowBackground="#D1E7FF"
+                          BorderBrush="#2A3442" BorderThickness="1"
+                          RowHeaderWidth="0"/>
+            </GroupBox>
+        </Grid>
+
+        <GroupBox Grid.Row="2" Header="Solución" Foreground="#D1E7FF" Margin="0,10,0,0">
+            <TextBox x:Name="txtSol"
+                     Margin="8"
+                     IsReadOnly="True"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     FontFamily="Consolas" FontSize="14"
+                     Background="#0E1318" Foreground="#EAF2FF"/>
+        </GroupBox>
+    </Grid>
+</Window>
